@@ -2,7 +2,7 @@
   "name": "Remote Chromium Browser",
   "dockerComposeFile": "../docker-compose.yml",
   "service": "browser",
-  "workspaceFolder": "/app",
+  "workspaceFolder": "/workspaces/web-ui",
   "forwardPorts": [6080, 7788],
   "portsAttributes": {
     "6080": {
