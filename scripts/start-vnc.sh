@@ -11,4 +11,4 @@ cleanup() { rm -f "$AUTH_FILE"; }
 trap cleanup EXIT INT TERM
 x11vnc -storepasswd "$VNC_PASSWORD" "$AUTH_FILE" >/dev/null
 unset VNC_PASSWORD
-exec x11vnc -display :99 -rfbauth "$AUTH_FILE" -rfbport 5901 -localhost -forever -shared -noxdamage -repeat
+x11vnc -display :99 -rfbauth "$AUTH_FILE" -rfbport 5901 -localhost -forever -shared -noxdamage -repeat
