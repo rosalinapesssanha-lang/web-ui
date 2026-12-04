@@ -1,0 +1,22 @@
+{
+  "name": "Remote Chromium Browser",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "browser",
+  "workspaceFolder": "/app",
+  "forwardPorts": [6080, 7788],
+  "portsAttributes": {
+    "6080": {
+      "label": "noVNC Desktop",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    },
+    "7788": {
+      "label": "Browser Control API",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    }
+  },
+  "remoteUser": "root",
+  "overrideCommand": false,
+  "shutdownAction": "stopCompose"
+}
