@@ -6,12 +6,15 @@ services:
     container_name: remote-browser
     restart: unless-stopped
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
       DISPLAY: ${DISPLAY:-:99}
       SCREEN_WIDTH: ${SCREEN_WIDTH:-1440}
       SCREEN_HEIGHT: ${SCREEN_HEIGHT:-900}
       SCREEN_DEPTH: ${SCREEN_DEPTH:-24}
+    volumes:
+      - .:/workspaces/web-ui:cached
     ports:
       - "127.0.0.1:6080:6080"
       - "127.0.0.1:7788:7788"
@@ -20,8 +23,6 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
-    cap_add:
-      - SYS_ADMIN
     tmpfs:
       - /tmp:size=512m,mode=1777
       - /run:size=16m,mode=755
