@@ -15,7 +15,7 @@
   <div class="meta"><span id="pageTitle">Aguardando conexão</span><span id="pageUrl"></span></div>
 </section>
 <section class="workspace">
-  <div class="desktop"><div class="frame-head"><span>Área de trabalho Chromium</span><a href="http://localhost:6080/vnc.html" target="_blank" rel="noreferrer">Abrir noVNC ↗</a></div><iframe title="Desktop remoto" src="http://localhost:6080/vnc.html?resize=scale" allow="clipboard-read; clipboard-write"></iframe></div>
+  <div class="desktop"><div class="frame-head"><span>Área de trabalho Chromium</span><a id="novncLink" href="#" target="_blank" rel="noreferrer">Abrir noVNC ↗</a></div><iframe id="desktopFrame" title="Desktop remoto" src="about:blank" allow="clipboard-read; clipboard-write"></iframe></div>
   <aside><div class="panel-head">Estado do navegador</div><div class="status-card"><span class="status-led"></span><div><b id="browserState">Não conectado</b><small id="browserInfo">Informe seu token para controlar a sessão.</small></div></div><button id="shot" class="secondary full">Capturar tela</button><img id="preview" alt="Captura da página atual" hidden><p class="hint">A tela ao vivo abre pelo noVNC. A API permite navegar e controlar uma única sessão Chromium.</p><p class="hint warning">Mantenha as portas 6080 e 7788 privadas. Nunca compartilhe o token ou a senha VNC.</p></aside>
 </section>
 </main>
