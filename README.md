@@ -1,25 +1,25 @@
 # Remote Browser Workspace
 
-A self-hosted remote Chromium desktop for a GitHub Codespace, built with Playwright, Xvfb, x11vnc, noVNC, and a small authenticated control API.
+A self-hosted remote Chromium desktop for a GitHub Codespace, built with Playwright, Xvfb, x11vnc, noVNC, and an authenticated control API.
 
 ## Architecture
 
 - Chromium runs inside the container on a virtual X display (`:99`).
 - Playwright controls that same visible Chromium instance.
-- noVNC exposes the desktop on port `6080` (private Codespaces forward).
-- The control API and dashboard run on port `7788` (private Codespaces forward).
-- The raw VNC port `5901` and Chromium debugging port `9222` are not published.
-- VNC and API credentials are supplied through environment variables; no credentials are committed.
+- noVNC desktop: port `6080`; dashboard and control API: port `7788`.
+- Raw VNC (`5901`) and Chromium debugging (`9222`) are not published.
+- Codespaces forwards both web ports as **private**.
 
-## Start in Codespaces
+## Set up the Codespace
 
-1. Create a Codespace for this repository and wait for the container build.
-2. In the Codespaces terminal, create a local `.env` file from `.env.example` and set strong, unique values for `VNC_PASSWORD` and `BROWSER_API_TOKEN`.
-3. Run `docker compose up -d --build`.
-4. Open forwarded port `7788` for the dashboard and `6080` for noVNC. Keep both ports private.
-5. Enter the API token in the dashboard. In noVNC, enter the VNC password.
+1. Open this repository and create a Codespace. The initial build can start without credentials; the VNC service will wait/retry until configured.
+2. In the Codespaces terminal, run `cp .env.example .env`.
+3. Edit `.env` and replace both example values with strong, unique secrets. `VNC_PASSWORD` must be at least 6 characters; use a long password. `BROWSER_API_TOKEN` should be a long random token.
+4. In Codespaces, run **Codespaces: Rebuild Container** from the Command Palette so the secrets are loaded into the container.
+5. Open forwarded port `7788` for the dashboard and `6080` for noVNC. Confirm both ports remain **Private**.
+6. Enter `BROWSER_API_TOKEN` in the dashboard. In noVNC, enter `VNC_PASSWORD`.
 
-Never commit `.env`, share the forwarded URLs publicly, or expose ports `5901` and `9222`.
+Do not commit `.env`, share the forwarded URLs publicly, or expose ports `5901` and `9222`. The example values are placeholders, not valid production credentials.
 
 ## API
 
@@ -29,8 +29,4 @@ Never commit `.env`, share the forwarded URLs publicly, or expose ports `5901` a
 - `POST /api/back`, `POST /api/reload` — browser controls.
 - `GET /api/screenshot` — current browser screenshot (PNG).
 
-The browser API is intentionally limited to a single controlled browser session. Do not use it to automate accounts, purchases, submissions, or other consequential actions without explicit review.
-
-## Local development
-
-The supported runtime is Docker Compose. The app is designed for a Codespaces container with Docker-in-Docker or a Docker-capable devcontainer host.
+The API controls one visible browser session. Review pages and actions yourself; do not automate account changes, purchases, submissions, or other consequential actions without explicit authorization.
