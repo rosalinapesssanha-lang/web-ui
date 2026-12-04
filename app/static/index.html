@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote Browser Workspace</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="dot"></span><div><strong>Remote Browser</strong><small>Workspace privado · Chromium + Playwright</small></div></div><span id="connection" class="pill">Desconectado</span></header>
+<main>
+<section class="toolbar">
+  <div class="auth"><input id="token" type="password" autocomplete="off" placeholder="BROWSER_API_TOKEN"><button id="connect">Conectar</button></div>
+  <form id="nav"><button type="button" id="back" class="secondary" title="Voltar">←</button><button type="button" id="reload" class="secondary" title="Recarregar">↻</button><input id="url" type="url" placeholder="https://example.com" required><button type="submit">Navegar</button></form>
+  <div class="meta"><span id="pageTitle">Aguardando conexão</span><span id="pageUrl"></span></div>
+</section>
+<section class="workspace">
+  <div class="desktop"><div class="frame-head"><span>Área de trabalho Chromium</span><a href="http://localhost:6080/vnc.html" target="_blank" rel="noreferrer">Abrir noVNC ↗</a></div><iframe title="Desktop remoto" src="http://localhost:6080/vnc.html?resize=scale" allow="clipboard-read; clipboard-write"></iframe></div>
+  <aside><div class="panel-head">Estado do navegador</div><div class="status-card"><span class="status-led"></span><div><b id="browserState">Não conectado</b><small id="browserInfo">Informe seu token para controlar a sessão.</small></div></div><button id="shot" class="secondary full">Capturar tela</button><img id="preview" alt="Captura da página atual" hidden><p class="hint">A tela ao vivo abre pelo noVNC. A API permite navegar e controlar uma única sessão Chromium.</p><p class="hint warning">Mantenha as portas 6080 e 7788 privadas. Nunca compartilhe o token ou a senha VNC.</p></aside>
+</section>
+</main>
+<footer>Execução no seu ambiente · Sem serviço externo de automação</footer>
+<script src="/static/app.js"></script>
+</body></html>
